@@ -7,9 +7,11 @@
   <title>Lemming 的海洋時鐘</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&family=Press+Start+2P&family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&family=Press+Start+2P&family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
   <style>
-    :root{
+    :root {
       --x1: 0;
       --y1: 0;
       --x2: 0;
@@ -25,8 +27,8 @@
       padding: 0;
       font-family: 'Tiny5', 'DotGothic16', 'Press Start 2P', 'Jersey 10', 'Tiny5', Arial, sans-serif;
     }
-    
-    #bg{
+
+    #bg {
       width: 100vw;
       height: 100vh;
       background-image: url('./img/background.png');
@@ -77,7 +79,7 @@
       bottom: 8%;
       cursor: pointer;
     }
-    
+
     #leming-fast-movement {
       width: 130px;
       height: 130px;
@@ -108,9 +110,8 @@
       cursor: pointer;
     }
 
-    .runing{
+    .runing {
       background-image: var(--runing-url, url('./img/leming-onward.gif'));
-      cursor: none;
       transition: left 20s linear;
     }
 
@@ -203,7 +204,7 @@
       color: #FFF;
     }
 
-    .dialog{
+    .dialog {
       border: 3px solid #000;
       background-color: #FFF;
       padding: 1rem;
@@ -213,62 +214,64 @@
       box-shadow: -10px -10px 0px -4px #e3e3e3 inset;
       z-index: 6;
     }
-    .dialog::before{
+
+    .dialog::before {
       content: '';
       border-top: 13px solid transparent;
       border-bottom: 13px solid transparent;
       position: absolute;
       bottom: 10px;
     }
-    .dialog::after{
+
+    .dialog::after {
       content: '';
       border-top: 10px solid transparent;
       border-bottom: 10px solid transparent;
       position: absolute;
       bottom: 13px;
     }
-    .dialog.left::before{
+
+    .dialog.left::before {
       border-left: 20px solid #000;
       right: -20px;
     }
-    .dialog.left::after{
+
+    .dialog.left::after {
       border-left: 15px solid #e3e3e3;
       right: -14px;
     }
-    .dialog.right::before{
+
+    .dialog.right::before {
       border-right: 20px solid #000;
       left: -20px;
     }
-    .dialog.right::after{
+
+    .dialog.right::after {
       border-right: 15px solid #FFF;
       left: -14px;
     }
-    .dialog.top{
+
+    .dialog.top {
       white-space: nowrap;
     }
-    .dialog.top::before{
+
+    .dialog.top::before {
       border-left: 13px solid transparent;
       border-right: 13px solid transparent;
       border-top: 18px solid #000;
       left: calc(50% - 13px);
       bottom: -31px;
     }
-    .dialog.top::after{
+
+    .dialog.top::after {
       border-left: 11px solid transparent;
       border-right: 11px solid transparent;
       border-top: 16px solid #e3e3e3;
       left: calc(50% - 11px);
       bottom: -24px;
     }
-    
-    .hide{
-      display: none;
-    }
-    .show{
-      display: block;
-    }
 
-    .fish{
+    .fish {
       width: calc(160px / 3);
       height: calc(128px / 3);
       background-image: url('./img/fish.gif');
@@ -277,45 +280,97 @@
       background-size: contain;
       position: absolute;
       z-index: 0;
+      cursor: pointer;
+    }
+
+    #fish-cursor {
+      width: 80px;
+      z-index: 10;
+      position: absolute;
+    }
+
+    .love {
+      width: 40px;
+      height: 32px;
+      background-image: url('./img/love.png');
+      background-position: left center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      animation-name: fade;
+      animation-iteration-count: 1;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: both;
+      position: absolute;
+      left: calc(50% - 20px);
+    }
+
+    .stretching .love {
+      bottom: 120px;
+      animation-duration: 1s;
+    }
+
+    .jumping .love {
+      bottom: 100px;
+      animation-duration: 0.8s;
+    }
+
+    .runing .love {
+      bottom: 110px;
+      animation-duration: 3s;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .show {
+      display: block;
     }
 
     @keyframes swimming {
-      0%{
+      0% {
         left: var(--x1);
         top: var(--y1);
       }
-      100%{
+
+      100% {
         left: var(--x2);
         top: var(--y2);
       }
     }
 
     @keyframes fade {
-      0%{
+      0% {
         opacity: 0;
       }
-      15%{
+
+      15% {
         opacity: 0.8;
       }
-      25%{
+
+      25% {
         opacity: 1;
       }
-      75%{
+
+      75% {
         opacity: 1;
-      }     
-      85%{
+      }
+
+      85% {
         opacity: 0.8;
       }
-      100%{
+
+      100% {
         opacity: 0;
       }
-    } 
+    }
   </style>
 </head>
 
 <body>
   <div id="container">
     <div id="bg"></div>
+    <img id="fish-cursor" class="hide" src="./img/fish.png">
     <div id="clock">
       <div id="minute"></div>
       <div id="hour"></div>
@@ -325,8 +380,10 @@
       <div id="round"></div>
       <div id="time"></div>
     </div>
-    <div id="leming-fast-movement" class="leming" onclick="dialogBox(this, movement_texts[random(0, movement_texts.length - 1)])"></div>
-    <div id="leming-float" class="leming" onclick="dialogBox(this, `時間差不多了\n午餐吃 ${float_texts[random(0, float_texts.length - 1)]} 怎麼樣?`)"></div>
+    <div id="leming-fast-movement" class="leming"
+      onclick="dialogBox(this, movement_texts[random(0, movement_texts.length - 1)])"></div>
+    <div id="leming-float" class="leming"
+      onclick="dialogBox(this, `時間差不多了\n午餐吃 ${float_texts[random(0, float_texts.length - 1)]} 怎麼樣?`)"></div>
   </div>
 
   <script>
@@ -339,12 +396,13 @@
     const leming = document.getElementsByClassName('leming');
     const leming_fast_movement = document.getElementById('leming-fast-movement');
     const leming_float = document.getElementById('leming-float');
+    const fish_cursor = document.getElementById("fish-cursor");
     const filters = [
-      { time: 5,  bg: 'brightness(0.6) hue-rotate(20deg)', leming: 'hue-rotate(20deg)'}, // 凌晨
-      { time: 8,  bg: 'hue-rotate(340deg)', leming: 'hue-rotate(20deg)'}, // 清晨
+      { time: 5, bg: 'brightness(0.6) hue-rotate(20deg)', leming: 'hue-rotate(20deg)' }, // 凌晨
+      { time: 8, bg: 'hue-rotate(340deg)', leming: 'hue-rotate(20deg)' }, // 清晨
       { time: 17, bg: 'hue-rotate(0deg)', leming: 'hue-rotate(0deg)' }, // 早上
       { time: 19, bg: 'hue-rotate(200deg)', leming: 'hue-rotate(200deg)' }, // 黃昏
-      { time: 24, bg: 'brightness(0.6) hue-rotate(20deg)', leming: 'hue-rotate(20deg)'}, // 晚上
+      { time: 24, bg: 'brightness(0.6) hue-rotate(20deg)', leming: 'hue-rotate(20deg)' }, // 晚上
     ];
     let time_period = -2;
     const dialog_w = 180;
@@ -384,27 +442,27 @@
     }
 
     // 點擊雷明觸發對話框
-    function dialogBox(el, text){
+    function dialogBox(el, text) {
       const _this = el;
 
       if (!_this.classList.contains('runing') && !_this.classList.contains('stretching')) {
-        
+
         const dialog = document.createElement('div');
         dialog.classList.add('dialog');
-        dialog.innerText = text?? '■ ■■■ ■■■';
+        dialog.innerText = text ?? '■ ■■■ ■■■';
 
         // 禁用點擊
         _this.style.pointerEvents = 'none';
 
-        if(_this.classList.contains('leming-stretch')){
+        if (_this.classList.contains('leming-stretch')) {
           _this.style.setProperty('--stretching-url', `url('./img/leming-stretch.gif?t=${Date.now()}')`);
           _this.classList.add('stretching');
 
           // 設定對話框尺寸方位
           dialog.style.width = `${dialog_w}px`;
           dialog.style.top = `${_this.offsetHeight / 6}px`;
-          
-          if((_this.offsetLeft - dialog_w) < 0){
+
+          if ((_this.offsetLeft - dialog_w) < 0) {
             dialog.classList.remove('left');
             dialog.classList.add('right');
             dialog.style.left = 'auto';
@@ -418,7 +476,7 @@
 
           const lemingTimer = setTimeout(() => {
             _this.append(dialog);
-            const timer =  setTimeout(() => {
+            const timer = setTimeout(() => {
               dialog.remove();
               _this.classList.remove('stretching');
               _this.style.pointerEvents = 'auto';
@@ -426,30 +484,30 @@
             }, 6500);
             clearTimeout(lemingTimer);
           }, 1500);
-  
+
         }
-        
-        if(_this.id === 'leming-fast-movement'){
+
+        if (_this.id === 'leming-fast-movement') {
           // 設定對話框尺寸方位
           dialog.style.width = 'auto';
           dialog.style.top = '-60px';
           dialog.style.left = '50%'
           dialog.classList.add('top');
-          if (_this.style.transform === 'rotateY(180deg)'){
+          if (_this.style.transform === 'rotateY(180deg)') {
             dialog.style.transform = 'translateX(-50%) rotateY(180deg)';
           } else {
             dialog.style.transform = 'translateX(-50%)';
           }
           _this.append(dialog);
 
-          const timer =  setTimeout(() => {
+          const timer = setTimeout(() => {
             dialog.remove();
             _this.style.pointerEvents = 'auto';
             clearTimeout(timer);
           }, 3000);
         }
 
-        if(_this.id === 'leming-float'){
+        if (_this.id === 'leming-float') {
           // 設定對話框尺寸方位
           dialog.style.width = `${dialog_w}px`;
           dialog.style.top = `${_this.offsetHeight / 6}px`;
@@ -457,13 +515,13 @@
           dialog.classList.add('left');
           _this.append(dialog);
 
-          const timer =  setTimeout(() => {
+          const timer = setTimeout(() => {
             dialog.remove();
             _this.style.pointerEvents = 'auto';
             clearTimeout(timer);
           }, 3000);
         }
-      }      
+      }
     }
 
     // 點擊彈跳雷明觸發動畫
@@ -477,7 +535,7 @@
         _this.style.pointerEvents = 'none';
         _this.style.setProperty('--jumping-url', `url('./img/leming-jump.gif?t=${Date.now()}')`);
         _this.classList.add('jumping');
-        
+
         const lemingTimer = setTimeout(() => {
           _this.classList.remove('jumping');
           _this.style.pointerEvents = 'auto';
@@ -488,10 +546,10 @@
 
     // 點擊秒針的跑動小雷明會出現跑動雷明越過畫面
     let count = 0;
-    function run(){      
+    function run() {
       count++;
-      
-      if(count%2 === 0){
+
+      if (count % 2 === 0) {
         leming_fast_movement.style.left = '-130px';
         leming_fast_movement.style.transform = 'rotateY(180deg)';
       } else {
@@ -501,28 +559,28 @@
     }
 
     // 隨機移動
-    function randomMovement(id){
+    function randomMovement(id) {
       const leming = document.getElementById(id);
 
       // 如果被選中的雷明移動中就 return
       if (leming.classList.contains('runing') || leming.classList.contains('jumping') || leming.classList.contains('stretching')) return;
-      
+
       // 隨機決定雷明移動距離 ( 不可超出內容寬度 )
       const left = leming.offsetLeft;
       const new_left = random(0, (container.clientWidth - leming.offsetWidth));
-      
+
       // 如果位置沒有移動就 return
       if (new_left === left) return;
-      
+
       // 改為移動時的 gif
       leming.style.setProperty('--runing-url', `url('./img/leming-onward.gif?t=${Date.now()}')`);
       leming.classList.add('runing');
 
       // 依照雷明移動方向翻轉圖片
-      if(new_left - left < 0) leming.style.transform = 'rotateY(180deg)';
-      
+      if (new_left - left < 0) leming.style.transform = 'rotateY(180deg)';
+
       if (leming.classList.contains('leming-stretch')) leming.style.width = '145px';
-      
+
       leming.style.left = new_left + 'px';
 
       // 監聽移動結束後觸發
@@ -532,21 +590,61 @@
         if (leming.classList.contains('leming-stretch')) leming.style.width = '160px';
       });
     }
-    
+
     // 背景顏色隨時間變化
     function timeFilter(h) {
       const time_index = filters.findIndex((val) => {
         return h < val.time
       });
 
-      if(time_index === time_period) return;
-      
+      if (time_index === time_period) return;
+
       body.style.filter = filters[time_index].bg;
-      for(const el of leming){
+      for (const el of leming) {
         el.style.filter = filters[time_index].leming;
       }
 
       time_period = time_index;
+    }
+
+    // 座標隨鼠標移動
+    function mouseLoction(event) {
+      let x = event.clientX;
+      let y = event.clientY;
+      fish_cursor.style.left = (x - 40) + "px";
+      fish_cursor.style.top = (y - 55) + "px";
+    }
+
+    // 取得魚
+    function fishShow(event) {
+      mouseLoction(event);
+
+      // 讓圖片隨鼠標移動
+      window.addEventListener("mousemove", function (event) {
+        mouseLoction(event);
+      });
+
+      // 顯示魚
+      fish_cursor.classList.remove('hide');
+      fish_cursor.classList.add('show');
+    }
+
+    // 餵食出現愛心
+    function loveFood(el) {
+      const _this = el;
+
+      if (fish_cursor.classList.contains('hide')) return;
+
+      fish_cursor.classList.remove('show');
+      fish_cursor.classList.add('hide');
+
+      let love = document.createElement('div');
+      love.classList.add('love');
+      _this.append(love);
+
+      const thimr = setTimeout(() => {
+        _this.innerHtml = '';
+      }, 3000);
     }
 
     // 隨機放置 5 個雷明
@@ -559,7 +657,7 @@
       div.id = `leming-${i}`;
       lemings.push(div.id);
       div.classList.add('leming');
-      
+
       if (i !== stretch) {
         div.classList.add('leming-jump');
         div.style.width = random(120, 150) + 'px';
@@ -572,7 +670,7 @@
           dialogBox(div, stretch_texts[random(0, stretch_texts.length - 1)]);
         });
       }
-      
+
       div.style.left = (15 * i) + '%';
       div.style.bottom = random(2, 13) + '%';
 
@@ -581,8 +679,8 @@
 
     // 依照距離遠近排序雷明陣列
     lemings.sort((a, b) => {
-      const bottom_a = (document.getElementById(a).style.bottom.replace('%', ''))*1;
-      const bottom_b = (document.getElementById(b).style.bottom.replace('%', ''))*1;
+      const bottom_a = (document.getElementById(a).style.bottom.replace('%', '')) * 1;
+      const bottom_b = (document.getElementById(b).style.bottom.replace('%', '')) * 1;
       return bottom_b - bottom_a;
     });
 
@@ -590,7 +688,7 @@
     lemings.map((id, i) => {
       document.getElementById(id).style.zIndex = i + 1;
     });
-    
+
     // 每 10 秒移動一隻雷明
     setInterval(() => {
       const no_ing = lemings.filter((leming) => {
@@ -601,23 +699,33 @@
       });
       if (no_ing.length === 0) return;
       randomMovement(no_ing[random(0, (no_ing.length - 1))]);
-    } ,10000);
+    }, 10000);
     randomMovement(lemings[random(0, (lemings.length - 1))]);
 
+    for (const el of leming) {
+      el.addEventListener('click', () => {
+        console.log(el);
+        loveFood(el);
+      });
+    }
+
     // 隨機生成背景魚群游動
-    for(let i = 0; i <= random(3, 5); i++){
+    for (let i = 0; i <= random(3, 5); i++) {
       let fish = document.createElement('div');
       fish.classList.add('fish');
+      fish.addEventListener('click', (event) => {
+        fishShow(event);
+      });
 
       let x_old = 0;
       let x_new = 0;
       let time_s = 60;
-      for(let i = 1; i <= 2; i++){
+      for (let i = 1; i <= 2; i++) {
         x_new = random(0, 100);
         time_s = random(20, 40);
         fish.style.setProperty(`--x${i}`, `${x_new}%`);
         fish.style.setProperty(`--y${i}`, `${random(0, 70)}%`);
-        fish.style.transform = (x_new < x_old)? 'rotateY(180deg)' : 'rotateY(0deg)';
+        fish.style.transform = (x_new < x_old) ? 'rotateY(180deg)' : 'rotateY(0deg)';
         fish.style.animation = `swimming ${time_s}s ease-in-out infinite, fade ${time_s}s infinite`;
         x_old = x_new;
       }
@@ -662,4 +770,5 @@
     clock();
   </script>
 </body>
+
 </html>
